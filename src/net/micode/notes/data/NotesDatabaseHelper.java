@@ -25,11 +25,22 @@ import android.util.Log;
 import net.micode.notes.data.Notes.DataColumns;
 import net.micode.notes.data.Notes.DataConstants;
 import net.micode.notes.data.Notes.NoteColumns;
-
+/**
+ * NOTE:
+ * NotesDatabaseHelper 是小米便签应用的数据库管理类，
+ * 继承 SQLiteOpenHelper 用于创建和管理应用数据库。
+ *
+ * 主要功能：
+ * 1 创建笔记数据库
+ * 2 创建数据表（note表、data表）
+ * 3 创建触发器（Triggers）
+ * 4 负责数据库版本升级
+ */
 
 public class NotesDatabaseHelper extends SQLiteOpenHelper {
+    // NOTE: 数据库名称，小米便签所有数据存储在 note.db 中
     private static final String DB_NAME = "note.db";
-
+    // NOTE: 数据库版本号，当数据库结构发生变化时需要升级版本
     private static final int DB_VERSION = 4;
 
     public interface TABLE {
@@ -41,7 +52,8 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     private static final String TAG = "NotesDatabaseHelper";
 
     private static NotesDatabaseHelper mInstance;
-
+    // NOTE: 创建 NOTE 表
+    // 该表用于存储笔记的基本信息，例如创建时间、修改时间、颜色、内容摘要等
     private static final String CREATE_NOTE_TABLE_SQL =
         "CREATE TABLE " + TABLE.NOTE + "(" +
             NoteColumns.ID + " INTEGER PRIMARY KEY," +
@@ -62,7 +74,8 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
             NoteColumns.GTASK_ID + " TEXT NOT NULL DEFAULT ''," +
             NoteColumns.VERSION + " INTEGER NOT NULL DEFAULT 0" +
         ")";
-
+    // NOTE: 创建 DATA 表
+    // 该表用于存储笔记的具体内容，例如文本内容、多媒体信息等
     private static final String CREATE_DATA_TABLE_SQL =
         "CREATE TABLE " + TABLE.DATA + "(" +
             DataColumns.ID + " INTEGER PRIMARY KEY," +
